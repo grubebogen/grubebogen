@@ -1,0 +1,134 @@
+<svg width="900" height="300" viewBox="0 0 900 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="900" y2="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b0f14"/>
+      <stop offset="55%" stop-color="#111820"/>
+      <stop offset="100%" stop-color="#0d131a"/>
+    </linearGradient>
+
+    <!-- Tactical Amber Glow -->
+    <radialGradient id="amberGlow" cx="75%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Tactical Grid Pattern -->
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+
+    <!-- Scanning Line Gradient -->
+    <linearGradient id="scanGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </linearGradient>
+
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="900" height="300" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, Monaco, monospace; }
+    .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+    @keyframes scan {
+      0% { transform: translateY(-40px); }
+      100% { transform: translateY(320px); }
+    }
+
+    .status-dot { animation: pulse 2s ease-in-out infinite; }
+    .scan-bar { animation: scan 6s linear infinite; }
+  </style>
+
+  <g clip-path="url(#cardClip)">
+    <!-- Base & Grid -->
+    <rect width="900" height="300" fill="url(#bgGrad)"/>
+    <rect width="900" height="300" fill="url(#grid)"/>
+    <rect width="900" height="300" fill="url(#amberGlow)"/>
+
+    <!-- Subtle Animated Scanline -->
+    <rect class="scan-bar" x="0" y="0" width="900" height="32" fill="url(#scanGrad)"/>
+
+    <!-- Outer Border -->
+    <rect x="1" y="1" width="898" height="298" rx="13" stroke="#26313e" stroke-width="1.5"/>
+
+    <!-- Tactical HUD Corner Brackets -->
+    <path d="M16 32 V16 H32 M868 16 H884 V32 M16 268 V284 H32 M868 284 H884 V268"
+          stroke="#f59e0b" stroke-width="2" stroke-linecap="square"/>
+
+    <!-- Top Status Bar -->
+    <circle class="status-dot" cx="44" cy="36" r="4" fill="#22c55e"/>
+    <text x="56" y="40" fill="#94a3b8" font-size="11" font-weight="600" letter-spacing="1.5" class="mono">
+      ONLINE // REFORGED STUDIO [4-DEV TEAM]
+    </text>
+    <text x="858" y="40" text-anchor="end" fill="#64748b" font-size="11" letter-spacing="1.2" class="mono">
+      ROBLOX STUDIO • LUAU
+    </text>
+    <line x1="36" y1="54" x2="864" y2="54" stroke="#1e293b" stroke-width="1"/>
+
+    <!-- Left Section: Developer Identity -->
+    <text x="42" y="114" fill="#f8fafc" font-size="38" font-weight="800" letter-spacing="0.5" class="sans">
+      YOUR_NAME
+    </text>
+    <text x="42" y="144" fill="#f59e0b" font-size="16" font-weight="600" letter-spacing="0.4" class="mono">
+      &gt; Core Gameplay &amp; UI/GUI Developer
+    </text>
+
+    <!-- Focus Tags -->
+    <g class="mono" font-size="10.5" font-weight="600" fill="#cbd5e1">
+      <rect x="42" y="168" width="118" height="26" rx="4" fill="#16202a" stroke="#2d3c4e"/>
+      <text x="101" y="185" text-anchor="middle">CAPTURE POINTS</text>
+
+      <rect x="168" y="168" width="96" height="26" rx="4" fill="#16202a" stroke="#2d3c4e"/>
+      <text x="216" y="185" text-anchor="middle">MAP VOTING</text>
+
+      <rect x="272" y="168" width="104" height="26" rx="4" fill="#16202a" stroke="#2d3c4e"/>
+      <text x="324" y="185" text-anchor="middle">MENU &amp; HUD</text>
+
+      <rect x="384" y="168" width="118" height="26" rx="4" fill="#16202a" stroke="#2d3c4e"/>
+      <text x="443" y="185" text-anchor="middle">LOADING UI</text>
+    </g>
+
+    <text x="42" y="232" fill="#94a3b8" font-size="12.5" class="sans">
+      Building responsive interfaces and core match systems for tactical Roblox games.
+    </text>
+    <text x="42" y="256" fill="#475569" font-size="11" letter-spacing="1.2" class="mono">
+      INTERFACE ARCHITECTURE • STATE MACHINES • POLISH &amp; UX
+    </text>
+
+    <!-- Right Section: Eastern Reforged Dossier Card -->
+    <rect x="575" y="76" width="289" height="188" rx="8" fill="#0d131a" fill-opacity="0.88" stroke="#2d3c4e" stroke-width="1.2"/>
+    <rect x="575" y="76" width="289" height="4" rx="2" fill="#f59e0b"/>
+
+    <text x="593" y="102" fill="#f59e0b" font-size="10" font-weight="700" letter-spacing="1.5" class="mono">
+      FEATURED PROJECT
+    </text>
+    <text x="593" y="128" fill="#f8fafc" font-size="20" font-weight="800" class="sans">
+      EASTERN REFORGED
+    </text>
+    <text x="593" y="147" fill="#94a3b8" font-size="11.5" class="sans">
+      Tactical Military Experience • Reforged_Studio
+    </text>
+
+    <!-- Stat Box 1 -->
+    <rect x="593" y="165" width="122" height="58" rx="6" fill="#131c26" stroke="#243140"/>
+    <text x="654" y="193" text-anchor="middle" fill="#f59e0b" font-size="20" font-weight="800" class="mono">424K+</text>
+    <text x="654" y="211" text-anchor="middle" fill="#64748b" font-size="9.5" letter-spacing="1" class="mono">TOTAL VISITS</text>
+
+    <!-- Stat Box 2 -->
+    <rect x="725" y="165" width="121" height="58" rx="6" fill="#131c26" stroke="#243140"/>
+    <text x="785.5" y="193" text-anchor="middle" fill="#f8fafc" font-size="20" font-weight="800" class="mono">3.3K+</text>
+    <text x="785.5" y="211" text-anchor="middle" fill="#64748b" font-size="9.5" letter-spacing="1" class="mono">FAVORITES</text>
+
+    <text x="593" y="248" fill="#64748b" font-size="10" letter-spacing="1" class="mono">
+      STATUS: LIVE ON ROBLOX
+    </text>
+  </g>
+</svg>
