@@ -1,54 +1,32 @@
 <div align="center">
-  <img src="./header.svg" width="100%" alt="Developer Banner" />
+  <img src="./header.svg" width="100%" alt="grubebogen — Core Game Loop & UI/GUI Developer" />
 </div>
 
 <br/>
 
-### Featured Release: [Eastern Reforged](https://www.roblox.com/games/123046657348793/Eastern-Reforged)
+### Featured Release — [Eastern Reforged](https://www.roblox.com/games/123046657348793/Eastern-Reforged)
 
-Built as part of **Reforged Studio** (4-person indie team). I architect the **core game loop** and design/script the **player-facing UI/GUI**.
+Built with a 4-person indie team at **Reforged Studio**. I handle most of the **core game loop** and specialize in designing and scripting the **UI/GUI**.
 
-| System | What I Built |
+| System | Responsibilities |
 | :--- | :--- |
-| **Core Game Loop** | Round state machine, objective capture point logic, team balancing, and intermission flow |
-| **Map Voting** | Real-time vote tallying, map preview cards, and seamless server transition triggers |
-| **Menus & Loading** | Custom animated loading screen, main menu camera/UI choreography, and loadout/deploy interfaces |
-| **In-Game HUD** | Tactical capture indicators, status feeds, and responsive cross-resolution scaling |
+| **Capture Points & Match Loop** | Objective capture state logic, round progression, win conditions, and intermission flow |
+| **Map Voting** | Real-time vote tallying, map selection UI, and server transition handling |
+| **Menus & Loading Screen** | Custom loading screen sequence, main menu navigation, and responsive transitions |
+| **In-Game HUD** | Tactical objective indicators, player feedback overlays, and cross-screen scaling |
 
-<!-- OPTIONAL: Live auto-updating stats card via RoMonitor Stats -->
 <div align="center">
   <a href="https://www.roblox.com/games/123046657348793/Eastern-Reforged">
-    <img src="https://images.romonitorstats.com/generate-stats-overlay?assetId=123046657348793&type=General" width="480" alt="Eastern Reforged Live Stats" />
+    <img src="https://images.romonitorstats.com/generate-stats-overlay?assetId=123046657348793&type=General" width="460" alt="Eastern Reforged Live Stats" />
   </a>
 </div>
 
 ---
 
-### UI / GUI Showcase
+### Tech & Focus
 
-> *Tip: Record 5–10 second clips of your loading screen, map voting UI, and capture point HUD (using OBS or ShareX), convert them to clean GIFs or drag-and-drop `.mp4` files into a GitHub Issue to get free hosted video links!*
-
-<div align="center">
-  <table>
-    <tr>
-      <td align="center" width="50%">
-        <b>Main Menu & Loading Screen</b><br/>
-        <img src="assets/menu-preview.gif" width="100%" alt="Menu UI" />
-      </td>
-      <td align="center" width="50%">
-        <b>Map Voting & Capture HUD</b><br/>
-        <img src="assets/hud-preview.gif" width="100%" alt="Capture HUD" />
-      </td>
-    </tr>
-  </table>
-</div>
-
----
-
-### Tech & Tooling
-
-<p align="left">
-  <img src="https://img.shields.io/badge/Luau-00A2FF?style=for-the-badge&logo=lua&logoColor=white" />
-  <img src="https://img.shields.io/badge/Roblox_Studio-00A2FF?style=for-the-badge&logo=robloxstudio&logoColor=white" />
-  <img src="https://img.shields.io/badge/UI%2FUX_Design-F59E0B?style=for-the-badge&logo=figma&logoColor=white" />
+<p>
+  <img src="https://img.shields.io/badge/Luau-00A2FF?style=for-the-badge&logo=lua&logoColor=white" alt="Luau" />
+  <img src="https://img.shields.io/badge/Roblox_Studio-111820?style=for-the-badge&logo=robloxstudio&logoColor=white" alt="Roblox Studio" />
+  <img src="https://img.shields.io/badge/UI_%2F_GUI_Design-F59E0B?style=for-the-badge&logoColor=white" alt="UI/GUI" />
 </p>
