@@ -1,28 +1,35 @@
 <svg width="900" height="310" viewBox="0 0 900 310" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <!-- Background Gradient -->
+    <!-- Layered Obsidian Background -->
     <linearGradient id="bgGrad" x1="0" y1="0" x2="900" y2="310" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0b0f14"/>
-      <stop offset="55%" stop-color="#101720"/>
-      <stop offset="100%" stop-color="#0c1219"/>
+      <stop offset="0%" stop-color="#09090B"/>
+      <stop offset="55%" stop-color="#0D0D10"/>
+      <stop offset="100%" stop-color="#09090B"/>
     </linearGradient>
 
-    <!-- Ambient Tactical Glow -->
-    <radialGradient id="amberGlow" cx="76%" cy="32%" r="55%">
-      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    <!-- Soft Overhead Studio Sheen (No Neon Glow) -->
+    <radialGradient id="studioLight" cx="24%" cy="0%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.065"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
     </radialGradient>
 
-    <!-- Tactical Grid Pattern -->
+    <!-- Top Specular Edge Highlight -->
+    <linearGradient id="specular" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Whisper-Subtle Architectural Grid -->
     <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
-      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#FFFFFF" stroke-opacity="0.032" stroke-width="1"/>
     </pattern>
 
-    <!-- Scanning Beam -->
+    <!-- Optical Monochrome Scanline -->
     <linearGradient id="scanGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.20"/>
-      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.045"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
     </linearGradient>
 
     <clipPath id="cardClip">
@@ -34,9 +41,9 @@
     .mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, Monaco, monospace; }
     .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; }
 
-    @keyframes pulse {
+    @keyframes pulseDot {
       0%, 100% { opacity: 1; }
-      50% { opacity: 0.25; }
+      50% { opacity: 0.3; }
     }
     @keyframes blink {
       0%, 49% { opacity: 1; }
@@ -46,122 +53,127 @@
       0% { transform: translateY(-40px); }
       100% { transform: translateY(340px); }
     }
-    @keyframes capturePulse {
-      0%, 100% { stroke-opacity: 1; fill-opacity: 0.28; }
-      50% { stroke-opacity: 0.35; fill-opacity: 0.08; }
+    @keyframes contestedPulse {
+      0%, 100% { stroke-opacity: 1; fill-opacity: 0.22; }
+      50% { stroke-opacity: 0.35; fill-opacity: 0.05; }
     }
 
-    .status-dot { animation: pulse 2s ease-in-out infinite; }
+    .status-dot { animation: pulseDot 2.2s ease-in-out infinite; }
     .cursor { animation: blink 1.1s step-end infinite; }
-    .scan-bar { animation: scan 6.5s linear infinite; }
-    .contested { animation: capturePulse 1.6s ease-in-out infinite; }
+    .scan-bar { animation: scan 7.5s linear infinite; }
+    .contested { animation: contestedPulse 1.7s ease-in-out infinite; }
   </style>
 
   <g clip-path="url(#cardClip)">
     <!-- Base Layers -->
     <rect width="900" height="310" fill="url(#bgGrad)"/>
     <rect width="900" height="310" fill="url(#grid)"/>
-    <rect width="900" height="310" fill="url(#amberGlow)"/>
+    <rect width="900" height="310" fill="url(#studioLight)"/>
 
-    <!-- Animated Scanline -->
-    <rect class="scan-bar" x="0" y="0" width="900" height="30" fill="url(#scanGrad)"/>
+    <!-- Subtle Optical Scan Beam -->
+    <rect class="scan-bar" x="0" y="0" width="900" height="28" fill="url(#scanGrad)"/>
 
-    <!-- Outer Frame -->
-    <rect x="1" y="1" width="898" height="308" rx="13" stroke="#26313e" stroke-width="1.5"/>
+    <!-- Outer Frame & Top Specular Edge -->
+    <rect x="1" y="1" width="898" height="308" rx="13" stroke="#222228" stroke-width="1.2"/>
+    <line x1="120" y1="1.5" x2="780" y2="1.5" stroke="url(#specular)" stroke-width="1"/>
 
-    <!-- Tactical HUD Corner Brackets -->
-    <path d="M16 32 V16 H32 M868 16 H884 V32 M16 278 V294 H32 M868 294 H884 V278"
-          stroke="#f59e0b" stroke-width="2" stroke-linecap="square"/>
+    <!-- Minimalist Precision Corner Marks -->
+    <path d="M16 30 V16 H30 M870 16 H884 V30 M16 280 V294 H30 M870 294 H884 V280"
+          stroke="#E4E4E7" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="square"/>
 
     <!-- Top Status Bar -->
-    <circle class="status-dot" cx="44" cy="36" r="4" fill="#22c55e"/>
-    <text x="56" y="40" fill="#94a3b8" font-size="11" font-weight="600" letter-spacing="1.4" class="mono">
+    <circle class="status-dot" cx="44" cy="36" r="3.5" fill="#F4F4F5"/>
+    <text x="56" y="40" fill="#A1A1AA" font-size="10.5" font-weight="600" letter-spacing="1.6" class="mono">
       ONLINE // REFORGED STUDIO
     </text>
 
-    <!-- Mini Capture Point HUD Easter Egg -->
-    <text x="758" y="40" text-anchor="end" fill="#64748b" font-size="10" letter-spacing="1" class="mono">OBJ:</text>
-    <!-- Point A (Captured / Friendly) -->
-    <rect x="768" y="26" width="22" height="20" rx="3" fill="#38bdf8" fill-opacity="0.18" stroke="#38bdf8" stroke-width="1.2"/>
-    <text x="779" y="40" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="700" class="mono">A</text>
-    <!-- Point B (Contested / Pulsing) -->
-    <rect class="contested" x="798" y="26" width="22" height="20" rx="3" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.2"/>
-    <text x="809" y="40" text-anchor="middle" fill="#f59e0b" font-size="11" font-weight="700" class="mono">B</text>
-    <!-- Point C (Hostile) -->
-    <rect x="828" y="26" width="22" height="20" rx="3" fill="#ef4444" fill-opacity="0.16" stroke="#ef4444" stroke-width="1.2"/>
-    <text x="839" y="40" text-anchor="middle" fill="#ef4444" font-size="11" font-weight="700" class="mono">C</text>
+    <!-- Monochrome Capture Point HUD (Contrast + Single Signal Accent) -->
+    <text x="758" y="40" text-anchor="end" fill="#52525B" font-size="10" letter-spacing="1.2" class="mono">OBJ</text>
+    <!-- Point A: Captured (High-contrast inverted bone) -->
+    <rect x="768" y="26" width="22" height="20" rx="3" fill="#F4F4F5"/>
+    <text x="779" y="40" text-anchor="middle" fill="#09090B" font-size="11" font-weight="800" class="mono">A</text>
+    <!-- Point B: Contested (Surgical Vermilion Accent) -->
+    <rect class="contested" x="798" y="26" width="22" height="20" rx="3" fill="#E04F33" stroke="#E04F33" stroke-width="1.2"/>
+    <text x="809" y="40" text-anchor="middle" fill="#E04F33" font-size="11" font-weight="700" class="mono">B</text>
+    <!-- Point C: Neutral (Low-contrast graphite) -->
+    <rect x="828" y="26" width="22" height="20" rx="3" fill="#141418" stroke="#27272A" stroke-width="1.2"/>
+    <text x="839" y="40" text-anchor="middle" fill="#71717A" font-size="11" font-weight="700" class="mono">C</text>
 
-    <line x1="36" y1="56" x2="864" y2="56" stroke="#1e293b" stroke-width="1"/>
+    <line x1="36" y1="56" x2="864" y2="56" stroke="#1E1E24" stroke-width="1"/>
 
     <!-- Left Column: Developer Identity -->
-    <text x="42" y="84" fill="#64748b" font-size="10.5" font-weight="600" letter-spacing="1.6" class="mono">
-      CALLSIGN // ROBLOX DEVELOPER
+    <text x="42" y="84" fill="#71717A" font-size="10" font-weight="600" letter-spacing="1.8" class="mono">
+      ROBLOX SYSTEMS &amp; INTERFACE DESIGN
     </text>
-    <text x="42" y="130" fill="#f8fafc" font-size="44" font-weight="800" letter-spacing="-0.5" class="sans">
-      grubebogen<tspan class="cursor" fill="#f59e0b">_</tspan>
+    <text x="42" y="132" fill="#F4F4F5" font-size="44" font-weight="800" letter-spacing="-0.8" class="sans">
+      grubebogen<tspan class="cursor" fill="#E04F33">_</tspan>
     </text>
-    <text x="42" y="160" fill="#f59e0b" font-size="15.5" font-weight="600" letter-spacing="0.3" class="mono">
-      &gt; Core Game Loop &amp; UI/GUI Developer
+    <text x="42" y="161" fill="#A1A1AA" font-size="14.5" font-weight="500" letter-spacing="0.2" class="mono">
+      <tspan fill="#E04F33">//</tspan> Core Game Loop &amp; UI/GUI Developer
     </text>
 
-    <!-- Focus Tags -->
-    <g class="mono" font-size="10" font-weight="600" fill="#cbd5e1">
-      <rect x="42" y="182" width="116" height="26" rx="4" fill="#16202a" stroke="#2d3c4e"/>
-      <text x="100" y="199" text-anchor="middle">CAPTURE POINTS</text>
+    <!-- Focus Tags (Tactile Monochrome Pills) -->
+    <g class="mono" font-size="10" font-weight="600" fill="#D4D4D8">
+      <rect x="42" y="184" width="116" height="26" rx="4" fill="#141418" stroke="#27272A"/>
+      <text x="100" y="201" text-anchor="middle">CAPTURE POINTS</text>
 
-      <rect x="166" y="182" width="94" height="26" rx="4" fill="#16202a" stroke="#2d3c4e"/>
-      <text x="213" y="199" text-anchor="middle">MAP VOTING</text>
+      <rect x="166" y="184" width="94" height="26" rx="4" fill="#141418" stroke="#27272A"/>
+      <text x="213" y="201" text-anchor="middle">MAP VOTING</text>
 
-      <rect x="268" y="182" width="96" height="26" rx="4" fill="#16202a" stroke="#2d3c4e"/>
-      <text x="316" y="199" text-anchor="middle">MENU &amp; HUD</text>
+      <rect x="268" y="184" width="96" height="26" rx="4" fill="#141418" stroke="#27272A"/>
+      <text x="316" y="201" text-anchor="middle">MENU &amp; HUD</text>
 
-      <rect x="372" y="182" width="96" height="26" rx="4" fill="#16202a" stroke="#2d3c4e"/>
-      <text x="420" y="199" text-anchor="middle">LOADING UI</text>
+      <rect x="372" y="184" width="96" height="26" rx="4" fill="#141418" stroke="#27272A"/>
+      <text x="420" y="201" text-anchor="middle">LOADING UI</text>
     </g>
 
-    <text x="42" y="238" fill="#94a3b8" font-size="13" class="sans">
-      Crafting responsive interfaces, menus, and match systems
+    <text x="42" y="239" fill="#8F8F99" font-size="13" class="sans">
+      Designing responsive interfaces, menus, and core match systems
     </text>
-    <text x="42" y="257" fill="#94a3b8" font-size="13" class="sans">
+    <text x="42" y="258" fill="#8F8F99" font-size="13" class="sans">
       for tactical experiences in Roblox Studio.
     </text>
-    <text x="42" y="286" fill="#475569" font-size="10" letter-spacing="1.2" class="mono">
-      LUAU  •  ROBLOX STUDIO  •  SYSTEMS ARCHITECTURE  •  UX POLISH
+    <text x="42" y="286" fill="#52525B" font-size="9.5" letter-spacing="1.4" class="mono">
+      LUAU  ·  ROBLOX STUDIO  ·  SYSTEMS ARCHITECTURE  ·  UX POLISH
     </text>
 
     <!-- Right Column: Eastern Reforged Dossier Card -->
-    <rect x="570" y="76" width="294" height="204" rx="8" fill="#0d131a" fill-opacity="0.90" stroke="#2d3c4e" stroke-width="1.2"/>
-    <rect x="570" y="76" width="294" height="3.5" rx="2" fill="#f59e0b"/>
+    <rect x="570" y="74" width="294" height="208" rx="10" fill="#111115" stroke="#26262C" stroke-width="1.1"/>
+    <line x1="590" y1="74.5" x2="844" y2="74.5" stroke="url(#specular)" stroke-width="1"/>
 
-    <text x="588" y="102" fill="#f59e0b" font-size="10" font-weight="700" letter-spacing="1.5" class="mono">
-      FEATURED DEPLOYMENT
+    <!-- Swiss Editorial Signal Bar -->
+    <rect x="588" y="96" width="16" height="2.5" rx="1" fill="#E04F33"/>
+    <text x="612" y="101" fill="#A1A1AA" font-size="9.5" font-weight="700" letter-spacing="1.6" class="mono">
+      FEATURED RELEASE
     </text>
-    <text x="588" y="128" fill="#f8fafc" font-size="20" font-weight="800" class="sans">
+
+    <text x="588" y="128" fill="#F4F4F5" font-size="20" font-weight="800" letter-spacing="0.3" class="sans">
       EASTERN REFORGED
     </text>
-    <text x="588" y="148" fill="#94a3b8" font-size="11.5" class="sans">
-      Tactical Military Shooter • Reforged Studio
+    <text x="588" y="148" fill="#71717A" font-size="11.5" class="sans">
+      Tactical Military Shooter · 4-Dev Team
     </text>
 
-    <!-- Stat Box 1 -->
-    <rect x="588" y="166" width="124" height="58" rx="6" fill="#131c26" stroke="#243140"/>
-    <text x="650" y="194" text-anchor="middle" fill="#f59e0b" font-size="20" font-weight="800" class="mono">424K+</text>
-    <text x="650" y="212" text-anchor="middle" fill="#64748b" font-size="9.5" letter-spacing="1" class="mono">TOTAL VISITS</text>
+    <!-- Recessed Stat Well 1 -->
+    <rect x="588" y="166" width="124" height="58" rx="6" fill="#17171C" stroke="#24242B"/>
+    <text x="650" y="194" text-anchor="middle" fill="#F4F4F5" font-size="20" font-weight="800" class="mono">424K+</text>
+    <text x="650" y="212" text-anchor="middle" fill="#71717A" font-size="9" letter-spacing="1.2" class="mono">TOTAL VISITS</text>
 
-    <!-- Stat Box 2 -->
-    <rect x="722" y="166" width="124" height="58" rx="6" fill="#131c26" stroke="#243140"/>
-    <text x="784" y="194" text-anchor="middle" fill="#f8fafc" font-size="20" font-weight="800" class="mono">3.3K+</text>
-    <text x="784" y="212" text-anchor="middle" fill="#64748b" font-size="9.5" letter-spacing="1" class="mono">FAVORITES</text>
+    <!-- Recessed Stat Well 2 -->
+    <rect x="722" y="166" width="124" height="58" rx="6" fill="#17171C" stroke="#24242B"/>
+    <text x="784" y="194" text-anchor="middle" fill="#F4F4F5" font-size="20" font-weight="800" class="mono">3.3K+</text>
+    <text x="784" y="212" text-anchor="middle" fill="#71717A" font-size="9" letter-spacing="1.2" class="mono">FAVORITES</text>
 
-    <!-- Loading Bar Accent -->
-    <rect x="588" y="241" width="258" height="4" rx="2" fill="#1e293b"/>
-    <rect x="588" y="241" width="186" height="4" rx="2" fill="#f59e0b"/>
+    <!-- Minimalist Progress Bar with Vermilion Leading Tip -->
+    <rect x="588" y="242" width="258" height="3" rx="1.5" fill="#222228"/>
+    <rect x="588" y="242" width="166" height="3" rx="1.5" fill="#F4F4F5"/>
+    <rect x="756" y="242" width="8" height="3" rx="1.5" fill="#E04F33"/>
 
-    <text x="588" y="265" fill="#64748b" font-size="10" letter-spacing="1" class="mono">
-      STATUS: LIVE ON ROBLOX
+    <text x="588" y="266" fill="#A1A1AA" font-size="9.5" letter-spacing="1.2" class="mono">
+      STATUS: LIVE
     </text>
-    <text x="846" y="265" text-anchor="end" fill="#475569" font-size="10" letter-spacing="0.8" class="mono">
-      4-DEV TEAM
+    <text x="846" y="266" text-anchor="end" fill="#52525B" font-size="9.5" letter-spacing="1.2" class="mono">
+      REFORGED STUDIO
     </text>
   </g>
 </svg>
